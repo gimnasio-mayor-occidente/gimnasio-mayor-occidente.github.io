@@ -1,0 +1,46 @@
+/* Gimnasio Mayor de Occidente — Typography tokens */
+:root {
+  /* Families */
+  --font-display: 'Cormorant Garamond', 'EB Garamond', Georgia, 'Times New Roman', serif; /* logo/lema/hero — use italic for flourish */
+  --font-heading: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif; /* graphic-piece & UI headings */
+  --font-body: 'Lato', system-ui, -apple-system, 'Segoe UI', sans-serif; /* body & UI text */
+  --font-serif: 'Cormorant Garamond', 'EB Garamond', Georgia, serif;
+
+  /* Weights */
+  --fw-regular: 400; /* @kind font */
+  --fw-medium: 500; /* @kind font */
+  --fw-semibold: 600; /* @kind font */
+  --fw-bold: 700; /* @kind font */
+
+  /* Display scale (serif — headings, hero, wordmark) */
+  --fs-display-xl: 64px;
+  --fs-display-lg: 48px;
+  --fs-display-md: 36px;
+  --fs-display-sm: 28px;
+
+  /* Text scale (sans — UI, body) */
+  --fs-title: 22px;
+  --fs-lg: 18px;
+  --fs-md: 16px;
+  --fs-sm: 14px;
+  --fs-xs: 12px;
+
+  /* Line heights */
+  --lh-tight: 1.1; /* @kind other */
+  --lh-heading: 1.2; /* @kind other */
+  --lh-snug: 1.4; /* @kind other */
+  --lh-body: 1.6; /* @kind other */
+
+  /* Letter spacing */
+  --ls-tight: -0.01em; /* @kind other */
+  --ls-normal: 0; /* @kind other */
+  --ls-wide: 0.04em; /* @kind other */
+  --ls-wider: 0.12em; /* @kind other */
+
+  /* Semantic aliases — hero/wordmark serif; graphic headings use Montserrat */
+  --text-hero: var(--fw-semibold) var(--fs-display-xl)/var(--lh-tight) var(--font-display);
+  --text-h1: var(--fw-semibold) var(--fs-display-lg)/var(--lh-heading) var(--font-display);
+  --text-h2: var(--fw-semibold) var(--fs-display-md)/var(--lh-heading) var(--font-display);
+  --text-h3: var(--fw-semibold) var(--fs-display-sm)/var(--lh-heading) var(--font-display);
+  --text-eyebrow: var(--fw-semibold) var(--fs-sm)/1 var(--font-heading);
+}

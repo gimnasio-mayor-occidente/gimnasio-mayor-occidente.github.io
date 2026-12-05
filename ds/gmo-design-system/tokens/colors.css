@@ -1,0 +1,74 @@
+/* Gimnasio Mayor de Occidente — Color tokens
+   Palette per brand guide: Verde institucional (principal), Rojo institucional,
+   Café cobrizo (apoyo), Negro, Blanco. */
+:root {
+  /* Brand — Verde institucional (PRIMARY) */
+  --gmo-green-900: #0b3d24;
+  --gmo-green-800: #0f5e37;
+  --gmo-green-700: #158048;   /* hover / darker */
+  --gmo-green-600: #1fa85d;   /* PRIMARY — #1FA85D */
+  --gmo-green-500: #3cbf78;
+  --gmo-green-300: #86d9ab;
+  --gmo-green-100: #d3f0e0;
+  --gmo-green-50:  #eef9f3;
+
+  /* Brand — Rojo institucional (ACCENT) */
+  --gmo-red-700: #8f160f;
+  --gmo-red-600: #a81a11;
+  --gmo-red-500: #c32017;   /* ACCENT — #C32017 */
+  --gmo-red-300: #e07a72;
+  --gmo-red-100: #f4d2cf;
+  --gmo-red-50:  #fbeceb;
+
+  /* Brand — Café cobrizo (SUPPORT) */
+  --gmo-copper-700: #7d4530;
+  --gmo-copper-600: #8f4d35;
+  --gmo-copper-500: #a55b3d;   /* #A55B3D */
+  --gmo-copper-300: #ca9985;
+  --gmo-copper-100: #ecdfd7;
+  --gmo-copper-50:  #f7f0eb;
+
+  /* Neutrals — Negro / Blanco */
+  --gmo-black:   #111111;   /* #111111 */
+  --gmo-white:   #ffffff;
+  --gmo-gray-900:#111111;
+  --gmo-gray-700:#33383f;
+  --gmo-gray-500:#5f656e;
+  --gmo-gray-400:#8b909a;
+  --gmo-gray-300:#b7bcc4;
+  --gmo-gray-200:#d8dbe0;
+  --gmo-gray-100:#eef0f2;
+  --gmo-gray-50: #f6f7f8;
+
+  /* Semantic status */
+  --gmo-success: #1fa85d;
+  --gmo-warning: #c77e22;
+  --gmo-danger:  #c32017;
+  --gmo-info:    #158048;
+
+  /* ---- Semantic aliases ---- */
+  --color-primary:        var(--gmo-green-600);
+  --color-primary-hover:  var(--gmo-green-700);
+  --color-primary-active: var(--gmo-green-800);
+  --color-accent:         var(--gmo-red-500);
+  --color-accent-hover:   var(--gmo-red-600);
+  --color-support:        var(--gmo-copper-500);
+
+  --text-strong:   var(--gmo-black);
+  --text-body:     var(--gmo-gray-700);
+  --text-muted:    var(--gmo-gray-500);
+  --text-on-brand: var(--gmo-white);
+  --text-link:     var(--gmo-green-700);
+
+  --surface-page:  var(--gmo-white);
+  --surface-muted: var(--gmo-gray-50);
+  --surface-card:  var(--gmo-white);
+  --surface-brand: var(--gmo-green-600);
+  --surface-accent:var(--gmo-red-500);
+
+  --border-subtle: var(--gmo-gray-200);
+  --border-strong: var(--gmo-gray-300);
+  --border-brand:  var(--gmo-green-600);
+
+  --focus-ring: var(--gmo-green-600);
+}
