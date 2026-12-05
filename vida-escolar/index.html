@@ -423,7 +423,7 @@
       <div class="m-g1" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start">
         <sc-for list="{{ insta }}" as="i" hint-placeholder-count="3">
           <div style="border-radius:22px;overflow:hidden;background:#fff;border:1px solid rgba(11,42,30,.1);max-width:100%">
-            <iframe src="{{ i.src }}" title="{{ i.title }}" loading="lazy" scrolling="no" allowtransparency="true" style="display:block;width:100%;height:560px;border:0;overflow:hidden"></iframe>
+            <a href="{{ i.href }}" target="_blank" rel="noopener" aria-label="{{ i.title }}" style="display:block"><img src="{{ i.shot }}" alt="{{ i.title }}" loading="lazy" style="display:block;width:100%;height:auto"></a>
           </div>
         </sc-for>
       </div>
@@ -502,7 +502,7 @@
             </sc-if>
             <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
               <span style="font-size:13px;font-weight:600;color:#3f4a45">{{ n.video }}</span>
-              <iframe src="{{ n.reel }}" title="{{ n.video }}" loading="lazy" scrolling="no" allowtransparency="true" allow="encrypted-media" style="width:100%;max-width:100%;height:620px;border:0;border-radius:24px;display:block;background:#fff"></iframe>
+              <a href="{{ n.reelLink }}" target="_blank" rel="noopener" aria-label="Ver en Instagram: {{ n.video }}" style="display:block;max-width:420px;border-radius:24px;overflow:hidden;background:#fff;border:1px solid rgba(11,42,30,.1)"><img src="{{ n.reelShot }}" alt="{{ n.video }}" loading="lazy" style="display:block;width:100%;height:auto"></a>
             </div>
           </div>
         </div>
@@ -1113,15 +1113,15 @@ class Component extends DCLogic {
         { id: 'gen-familia-4', img: '/assets/web-egresada-3.jpg', pos: 'center 25%', ph: 'Foto: hoy' },
       ],
       nivelesDetalle: [
-        { id: 'preescolar', anchor: '#preescolar', title: 'Preescolar', edad: 'Prejardín · Jardín · Transición', img: '/assets/web-plan-lector.jpg', pos: 'center 20%', bg: pal.pre, video: 'Little Yogis en acción', reel: 'https://www.instagram.com/reel/DUlxj32EVSH/embed/', yogis: true, burbujas: bub([['/assets/retrato-06.jpg','center 30%'],['/assets/preescolar-ninos.jpg','center 30%'],['/assets/preescolar-banderas.jpg','center 35%'],['/assets/nino-sonrisa.jpg','center 25%']]),
+        { id: 'preescolar', anchor: '#preescolar', title: 'Preescolar', edad: 'Prejardín · Jardín · Transición', img: '/assets/web-plan-lector.jpg', pos: 'center 20%', bg: pal.pre, video: 'Little Yogis en acción', reel: 'https://www.instagram.com/reel/DUlxj32EVSH/embed/', reelLink: 'https://www.instagram.com/reel/DUlxj32EVSH/', reelShot: '/assets/ig-reel-1.jpg', yogis: true, burbujas: bub([['/assets/retrato-06.jpg','center 30%'],['/assets/preescolar-ninos.jpg','center 30%'],['/assets/preescolar-banderas.jpg','center 35%'],['/assets/nino-sonrisa.jpg','center 25%']]),
           frase: 'Primeros aprendizajes, grandes descubrimientos',
           desc: 'En Preescolar, el juego, la exploración y las experiencias propias de la edad favorecen el desarrollo integral y las primeras experiencias de aprendizaje.',
           puntos: ['Desarrollo del lenguaje oral y escrito', 'Iniciación al inglés y al pensamiento lógico-matemático', 'Desarrollo motor y expresión artística', 'Acompañamiento en el proceso de adaptación escolar', 'Little Yogis'] },
-        { id: 'primaria', anchor: '#primaria', title: 'Primaria', edad: 'Primero a Quinto', img: '/assets/web-laboratorio-tubo.jpg', pos: 'center 4%', bg: pal.pri, video: 'Nuestros estudiantes de primaria hablan en inglés', reel: 'https://www.instagram.com/reel/DPHQGedEQzj/embed/', yogis: false, burbujas: bub([['/assets/retrato-01.jpg','center 30%'],['/assets/retrato-02.jpg','center 30%'],['/assets/retrato-04.jpg','center 30%'],['/assets/retrato-07.jpg','center 30%']]),
+        { id: 'primaria', anchor: '#primaria', title: 'Primaria', edad: 'Primero a Quinto', img: '/assets/web-laboratorio-tubo.jpg', pos: 'center 4%', bg: pal.pri, video: 'Nuestros estudiantes de primaria hablan en inglés', reel: 'https://www.instagram.com/reel/DPHQGedEQzj/embed/', reelLink: 'https://www.instagram.com/reel/DPHQGedEQzj/', reelShot: '/assets/ig-reel-2.jpg', yogis: false, burbujas: bub([['/assets/retrato-01.jpg','center 30%'],['/assets/retrato-02.jpg','center 30%'],['/assets/retrato-04.jpg','center 30%'],['/assets/retrato-07.jpg','center 30%']]),
           frase: 'Crecer en conocimientos, habilidades y autonomía',
           desc: 'Durante la Primaria se consolidan aprendizajes fundamentales, hábitos de estudio y herramientas que permiten a los estudiantes asumir progresivamente nuevos retos académicos y desarrollar mayor autonomía.',
           puntos: ['Plan lector transversal', 'Fortalecimiento académico según las necesidades de aprendizaje', 'Prácticas de laboratorio en Ciencias desde grado tercero', 'Formación en convivencia, responsabilidad y autonomía'] },
-        { id: 'bachillerato', anchor: '#bachillerato', title: 'Bachillerato', edad: 'Sexto a Undécimo', img: '/assets/estudiante-bachillerato.jpg', pos: 'center 20%', bg: pal.bach, video: 'Así es el Bachillerato en el GMO', reel: 'https://www.instagram.com/reel/DLWS_yZM2H4/embed/', yogis: false, burbujas: bub([['/assets/retrato-08.jpg','center 30%'],['/assets/retrato-09.jpg','center 30%'],['/assets/estudiante-retrato.jpg','center 22%']]),
+        { id: 'bachillerato', anchor: '#bachillerato', title: 'Bachillerato', edad: 'Sexto a Undécimo', img: '/assets/estudiante-bachillerato.jpg', pos: 'center 20%', bg: pal.bach, video: 'Así es el Bachillerato en el GMO', reel: 'https://www.instagram.com/reel/DLWS_yZM2H4/embed/', reelLink: 'https://www.instagram.com/reel/DLWS_yZM2H4/', reelShot: '/assets/ig-reel-3.jpg', yogis: false, burbujas: bub([['/assets/retrato-08.jpg','center 30%'],['/assets/retrato-09.jpg','center 30%'],['/assets/estudiante-retrato.jpg','center 22%']]),
           frase: 'Avanzar con criterio hacia la educación superior y el proyecto de vida',
           desc: 'En Bachillerato se profundiza la formación académica y se acompaña a los estudiantes en la preparación para las Pruebas Saber 11, la educación superior y las decisiones propias de su proyecto de vida.',
           puntos: ['Simulacros Saber 11 desde grado décimo', 'Orientación vocacional y profesional', 'Construcción del proyecto de vida', 'Seguimiento y acompañamiento académico'] },
@@ -1165,7 +1165,7 @@ class Component extends DCLogic {
         { label: 'Dirección', value: 'Calle 67B Bis A #111-23, Engativá, Bogotá D.C.', isLink: false, noLink: true },
         { label: 'Horario de atención', value: 'Lunes a viernes, 8:00\u00a0a.\u00a0m. a 3:00\u00a0p.\u00a0m.', isLink: false, noLink: true },
       ],
-      insta: ['DfbLmBQRmxZ', 'DfYp1sAxQp-', 'DfbOa4kxanS'].map((id, n) => ({ src: 'https://www.instagram.com/p/' + id + '/embed/captioned/', title: 'Publicación de Instagram ' + (n + 1) })),
+      insta: ['DfbLmBQRmxZ', 'DfYp1sAxQp-', 'DfbOa4kxanS'].map((id, n) => ({ src: 'https://www.instagram.com/p/' + id + '/embed/captioned/', href: 'https://www.instagram.com/p/' + id + '/', shot: '/assets/ig-post-' + (n + 1) + '.jpg', title: 'Publicación de Instagram ' + (n + 1) })),
     };
   }
 }
