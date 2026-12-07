@@ -423,7 +423,7 @@
       <div class="m-g1" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start">
         <sc-for list="{{ insta }}" as="i" hint-placeholder-count="3">
           <div style="border-radius:22px;overflow:hidden;background:#fff;border:1px solid rgba(11,42,30,.1);max-width:100%">
-            <a href="{{ i.href }}" target="_blank" rel="noopener" aria-label="{{ i.title }}" style="display:block"><img src="{{ i.shot }}" alt="{{ i.title }}" loading="lazy" style="display:block;width:100%;height:auto"></a>
+            <a href="{{ i.href }}" target="_blank" rel="noopener" aria-label="{{ i.title }}" style="display:block"><img src="{{ i.shot }}" alt="{{ i.title }}" loading="lazy" style="display:block;width:100%;{{ i.fit }}"></a>
           </div>
         </sc-for>
       </div>
@@ -966,9 +966,23 @@ class Component extends DCLogic {
   componentDidMount() {
     window.addEventListener('popstate', () => { this.setState({ page: window.__gmoPageFromPath ? window.__gmoPageFromPath() : 'inicio', menuOpen: false }); });
     this.setupReveal();
+    this.loadInstagram();
     this._timer = setInterval(() => { if (this.state.page === 'inicio') this.setState((s) => ({ slide: (s.slide + 1) % 4 })); }, 7000);
   }
   componentWillUnmount() { clearInterval(this._timer); }
+  loadInstagram() {
+    if (typeof fetch === 'undefined') return;
+    fetch('https://feeds.behold.so/M9xKtD9s30ycqk1cNtr5').then((r) => r.ok ? r.json() : null).then((d) => {
+      const posts = (d && Array.isArray(d.posts)) ? d.posts : [];
+      const items = posts.slice(0, 3).map((p, n) => {
+        const sz = p.sizes || {};
+        const img = (sz.medium && sz.medium.mediaUrl) || (sz.large && sz.large.mediaUrl) || p.thumbnailUrl || p.mediaUrl;
+        const cap = (p.prunedCaption || p.caption || '').replace(/\s+/g, ' ').trim();
+        return { href: p.permalink, shot: img, fit: 'aspect-ratio:4/5;object-fit:cover', title: cap ? cap.slice(0, 120) : 'Publicación de Instagram ' + (n + 1) };
+      }).filter((x) => x.href && x.shot);
+      if (items.length === 3) this.setState({ igPosts: items });
+    }).catch(() => {});
+  }
   componentDidUpdate() { this.setupReveal(); }
 
   setupReveal() {
@@ -1165,7 +1179,7 @@ class Component extends DCLogic {
         { label: 'Dirección', value: 'Calle 67B Bis A #111-23, Engativá, Bogotá D.C.', isLink: false, noLink: true },
         { label: 'Horario de atención', value: 'Lunes a viernes, 8:00\u00a0a.\u00a0m. a 3:00\u00a0p.\u00a0m.', isLink: false, noLink: true },
       ],
-      insta: ['DfbLmBQRmxZ', 'DfYp1sAxQp-', 'DfbOa4kxanS'].map((id, n) => ({ src: 'https://www.instagram.com/p/' + id + '/embed/captioned/', href: 'https://www.instagram.com/p/' + id + '/', shot: '/assets/ig-post-' + (n + 1) + '.jpg', title: 'Publicación de Instagram ' + (n + 1) })),
+      insta: this.state.igPosts || ['DfbLmBQRmxZ', 'DfYp1sAxQp-', 'DfbOa4kxanS'].map((id, n) => ({ src: 'https://www.instagram.com/p/' + id + '/embed/captioned/', href: 'https://www.instagram.com/p/' + id + '/', shot: '/assets/ig-post-' + (n + 1) + '.jpg', title: 'Publicación de Instagram ' + (n + 1), fit: 'height:auto' })),
     };
   }
 }
