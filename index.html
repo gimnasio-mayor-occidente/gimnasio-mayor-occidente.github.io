@@ -998,19 +998,17 @@ class Component extends DCLogic {
     if (chk && !chk.checked) { this.setState({ formError: 'Para enviar tus datos necesitamos que autorices su tratamiento (casilla de abajo).' }); return; }
     this.setState({ enviando: true, formError: '' });
     const body = {
-      _subject: 'Solicitud de información desde la web — ' + datos.acudiente,
-      _template: 'table', _captcha: 'false',
-      'Nombre del acudiente': datos.acudiente, 'Nombre del estudiante': datos.estudiante || '—',
-      'Grado de interés': datos.grado || '—', 'Teléfono / WhatsApp': datos.telefono,
-      'Correo': datos.correo || '—', 'Mensaje': datos.mensaje || '—',
-      'Autoriza tratamiento de datos': 'Sí', 'Página': location.href
+      'Nombre del acudiente': datos.acudiente, 'Nombre del estudiante': datos.estudiante,
+      'Grado de interés': datos.grado, 'Teléfono / WhatsApp': datos.telefono,
+      'Correo': datos.correo, 'Mensaje': datos.mensaje, 'Página': location.href
     };
-    if (datos.correo) body._replyto = datos.correo;
-    fetch('https://formsubmit.co/ajax/contacto@mayordeoccidente.com', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(body) })
-      .then((r) => r.json().catch(() => ({})).then((j) => ({ ok: r.ok, j })))
-      .then(({ ok, j }) => {
-        if (ok && String(j.success) === 'true') this.setState({ enviando: false, enviado: true });
-        else throw new Error(j && j.message || 'error');
+    // Apps Script de Be (hoja «GMO · Solicitudes de la web»): guarda la fila y avisa a contacto@mayordeoccidente.com.
+    // Sin cabeceras propias para que viaje como text/plain y no haya preflight CORS.
+    fetch('https://script.google.com/macros/s/AKfycbwyIM2ayZHIQu_zOv7C4IqsSkks9YzKH3egD6hQlHxziJrg0vE-nhRuX6jIOp3s09S_2Q/exec', { method: 'POST', body: JSON.stringify(body) })
+      .then((r) => r.json())
+      .then((j) => {
+        if (j && j.ok === true) this.setState({ enviando: false, enviado: true });
+        else throw new Error((j && j.error) || 'error');
       })
       .catch(() => this.setState({ enviando: false, formError: 'No pudimos enviar tus datos en este momento. Escríbenos por WhatsApp al +57 312 440 0237 y con gusto te atendemos.' }));
   }
